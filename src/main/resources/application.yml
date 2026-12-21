@@ -1,0 +1,19 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: ms-reporte
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/reporte_db
+services:
+  bootcamp:
+    url: http://localhost:8083
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
