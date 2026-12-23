@@ -8,6 +8,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import org.springframework.web.server.ServerWebInputException;
+import org.springframework.web.server.UnsupportedMediaTypeStatusException;
 import reactor.core.publisher.Mono;
 
 import java.time.Instant;
@@ -24,6 +26,10 @@ public class ErrorHandlerUtil {
         if (error instanceof TechnicalException ex) {
             log.error("Error técnico [{}]: {}", ex.getTechnicalMessage().getCode(), ex.getMessage(), ex);
             return buildResponse(ex.getTechnicalMessage());
+        }
+        if (error instanceof ServerWebInputException || error instanceof UnsupportedMediaTypeStatusException) {
+            log.warn("Solicitud con cuerpo ilegible: {}", error.getClass().getSimpleName());
+            return buildResponse(TechnicalMessage.INVALID_REPORTE);
         }
         log.error("Error inesperado", error);
         return buildResponse(TechnicalMessage.INTERNAL_ERROR);
