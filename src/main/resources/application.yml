@@ -3,9 +3,13 @@ server:
 spring:
   application:
     name: ms-reporte
-  data:
-    mongodb:
-      uri: mongodb://localhost:27017/reporte_db
+  jackson:
+    deserialization:
+      # Rechaza decimales en los campos enteros en lugar de truncarlos
+      accept-float-as-int: false
+  mongodb:
+    # Por defecto coincide con docker-compose.yml, que usa la misma variable MONGO_PORT
+    uri: ${MONGODB_URI:mongodb://localhost:${MONGO_PORT:27017}/reporte_db}
 services:
   bootcamp:
     url: http://localhost:8083
